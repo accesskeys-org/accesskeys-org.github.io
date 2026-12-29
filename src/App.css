@@ -58,6 +58,9 @@ p {
 }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 12px 20px;
   border: 1px solid var(--border);
   border-radius: 8px;
