@@ -27,7 +27,6 @@ main {
     text-align: left;
   }
 
-  /* On a light background, the white ";x" reads as a cutout in the tile */
   .glyphs {
     color: #fff;
     font-weight: 700;
