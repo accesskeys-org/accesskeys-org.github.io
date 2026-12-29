@@ -23,8 +23,8 @@ const X: Point[] = [
 ]
 
 const CORNER_RADIUS = 90
-const RING_INSET = 13
-const RING_HALF_WIDTH = 13
+/** Empty space between the ";x" and the blue characters around it */
+const GLYPH_MARGIN = 12
 
 /** Animation loop: ";" is pressed, then "x", like the shortcut they form */
 const LOOP_SECONDS = 4
@@ -56,7 +56,7 @@ function polygonDistance(x: number, y: number, points: Point[]): number {
 
 /** Distance to the edge of the rounded square, positive inside */
 function tileDistance(x: number, y: number): number {
-  const half = SIZE / 2 - RING_INSET
+  const half = SIZE / 2
   const qx = Math.abs(x - SIZE / 2) - half + CORNER_RADIUS
   const qy = Math.abs(y - SIZE / 2) - half + CORNER_RADIUS
   return (
@@ -85,30 +85,42 @@ function draw(character: (x: number, y: number) => string): string {
   return lines.join('\n')
 }
 
-/** The ";x" characters: "$" inside a rim of "@", fading out at the edges */
-export function drawGlyphs(time: number): string {
+/** Distance to the edge of the ";x" at a given time, positive inside */
+function glyphDistance(time: number): (x: number, y: number) => number {
   const float = 5 * Math.sin((time * 2 * Math.PI) / LOOP_SECONDS)
   const semicolonOffset = float + pressOffset(time, SEMICOLON_PRESS)
   const xOffset = float + pressOffset(time, X_PRESS)
 
-  return draw((x, y) => {
+  return (x, y) => {
     const semicolonY = y - semicolonOffset
-    const distance = Math.max(
+    return Math.max(
       DOT.radius - Math.hypot(x - DOT.x, semicolonY - DOT.y),
       polygonDistance(x, semicolonY, COMMA),
       polygonDistance(x, y - xOffset, X),
     )
-    return distance > 13 ? '$' : shade((distance + 5) / 10)
-  })
+  }
 }
 
-/** The outline of the tile, with waves of denser characters running along it */
-export function drawRing(time: number): string {
+/** "$" inside a rim of "@", fading out at the edges */
+const fill = (distance: number) =>
+  distance > 13 ? '$' : shade((distance + 5) / 10)
+
+/** The ";x" characters */
+export function drawGlyphs(time: number): string {
+  const distanceAt = glyphDistance(time)
+  return draw((x, y) => fill(distanceAt(x, y)))
+}
+
+/** The tile around the ";x", with waves of lighter characters running through it */
+export function drawTile(time: number): string {
+  const distanceAt = glyphDistance(time)
   return draw((x, y) => {
-    const strength = 1 - Math.abs(tileDistance(x, y)) / RING_HALF_WIDTH
-    if (strength <= 0) return ' '
-    const angle = Math.atan2(y - SIZE / 2, x - SIZE / 2)
-    const wave = Math.sin(angle * 4 - (time * 2 * Math.PI) / LOOP_SECONDS)
-    return shade(0.3 + 0.35 * strength + 0.15 * wave)
+    const distance = Math.min(
+      tileDistance(x, y),
+      -distanceAt(x, y) - GLYPH_MARGIN,
+    )
+    if (distance <= 13) return fill(distance)
+    const wave = Math.sin((x + y) / 60 - (time * 2 * Math.PI) / LOOP_SECONDS)
+    return shade(0.8 + 0.1 * wave)
   })
 }

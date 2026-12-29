@@ -9,7 +9,7 @@ function App() {
     <main>
       <Logo />
       <div>
-        <h1>ACCESS KEYS</h1>
+        <h1>Access Keys</h1>
         <p>A flow state for navigating the web.</p>
       </div>
       <nav className="buttons" aria-label="Get Access Keys">

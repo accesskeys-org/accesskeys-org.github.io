@@ -27,7 +27,13 @@ main {
     text-align: left;
   }
 
-  .ring {
+  /* On a light background, the white ";x" reads as a cutout in the tile */
+  .glyphs {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .tile {
     color: var(--logo);
   }
 }
