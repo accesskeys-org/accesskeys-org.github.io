@@ -69,12 +69,12 @@ function App() {
 
       <footer>
         <p>
-          Read the <a href={`${REPOSITORY}#readme`}>README</a> for more details, or{' '}
-          <a href={`${REPOSITORY}/blob/main/CONTRIBUTING.md`}>contribute</a> to the project.
+          Learn more or contribute on <a href={REPOSITORY}>GitHub</a>.
         </p>
         <p>
           <a href="/privacy.html">Privacy policy</a>
         </p>
+        <p className="copyright">© 2026 Roméo Maignal, Access Keys contributors</p>
       </footer>
     </main>
   )

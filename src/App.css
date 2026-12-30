@@ -273,6 +273,11 @@ footer {
   padding-bottom: 40px;
 }
 
+.copyright {
+  flex-basis: 100%;
+  font-size: 14px;
+}
+
 @media (max-width: 480px) {
   .shortcuts div {
     grid-template-columns: 112px 1fr;
