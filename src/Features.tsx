@@ -13,6 +13,10 @@ function Features() {
             <dt className="link"><u>H</u>ello</dt>
             <dd><kbd>Shift</kbd> <kbd>h</kbd></dd>
           </div>
+          <div>
+            <dt className="link">h̳ello</dt>
+            <dd><kbd>h</kbd><kbd>h</kbd></dd>
+          </div>
         </dl>
       </article>
 
@@ -22,16 +26,6 @@ function Features() {
           Pressing <kbd>;</kbd> shows a hint on each icon. Type its second character to click it.
         </p>
         <dl>
-          <div>
-            <dt className="icon">
-              <svg viewBox="0 0 24 24" role="img" aria-label="Search icon">
-                <circle cx="10.5" cy="10.5" r="6.5" />
-                <path d="m15.5 15.5 5 5" />
-              </svg>
-              <span className="hint">;z</span>
-            </dt>
-            <dd><kbd>;</kbd> <kbd>z</kbd></dd>
-          </div>
           <div>
             <dt className="icon">
               <svg viewBox="0 0 24 24" role="img" aria-label="Menu icon">

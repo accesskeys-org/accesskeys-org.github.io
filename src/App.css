@@ -172,7 +172,9 @@ h3 {
     margin: 0;
   }
 
+  /* The rows share the height of the card, which centers a lone one */
   dl {
+    display: grid;
     margin: 8px 0 0;
   }
 
@@ -180,7 +182,7 @@ h3 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 52px;
+    min-height: 52px;
     border-top: 1px solid var(--divider);
   }
 
