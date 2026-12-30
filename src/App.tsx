@@ -55,7 +55,7 @@ function App() {
       </section>
 
       <section>
-        <h2>Features</h2>
+        <h2>Main Features</h2>
         <Features />
       </section>
 
