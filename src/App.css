@@ -242,6 +242,7 @@ kbd {
 }
 
 .link,
+#about a,
 footer a {
   color: var(--link);
 }

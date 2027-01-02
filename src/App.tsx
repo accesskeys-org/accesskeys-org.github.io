@@ -39,7 +39,8 @@ function App() {
       <section id="about">
         <h2>About</h2>
         <p>
-        Access Keys is a browser extension that allows a better keyboard centric navigation of webpages. Its primary function is to map two-key shortcuts to clickable links, providing a keyboard-based workflow that is both robust and elegant.
+        Access Keys is a browser extension that allows a better keyboard centric navigation of webpages. Its primary function is to map two-key shortcuts to clickable links, providing a keyboard-based workflow that is both robust and elegant. Access Keys draws inspiration from <a href="https://vimium.github.io/">Vimium</a> as well as a little-known HTML feature: the "<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/accesskey">accesskey</a>" attribute.
+
         </p>
       </section>
 
